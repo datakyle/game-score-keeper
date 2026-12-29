@@ -1,0 +1,111 @@
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+/* Blue is for actions only. Amber is one dot: whoever deals. */
+:root{
+  color-scheme:light dark;
+  --canvas:light-dark(#ffffff,#1d1d1f);
+  --card:light-dark(#f5f5f7,#2b2b2e);
+  --raised:light-dark(#ffffff,#3b3b3f);
+  --line:light-dark(#e0e0e5,#48484c);
+  --ink:light-dark(#1d1d1f,#ffffff);
+  --body:light-dark(#424245,#d6d6da);
+  --muted:light-dark(#6e6e73,#ababaf);
+  --blue:#0d74ce;
+  --link:light-dark(#0d74ce,#6cb6f5);
+  --amber:#b8906a;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.35 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.1}
+button,input{font:inherit;color:inherit;border:0;border-radius:8px;min-height:44px;touch-action:manipulation}
+button{background:var(--card);font-weight:500;padding:0 14px;cursor:pointer}
+button:disabled{color:var(--muted);cursor:default}
+.go{background:var(--blue);color:#fff}
+.go:disabled{background:var(--card);color:var(--muted)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.screen{max-width:640px;margin:auto;padding-top:env(safe-area-inset-top)}
+
+/* Pick a game */
+.intro{padding:40px 20px 28px}
+.intro img{display:block;margin-bottom:20px}
+.intro h1{font-size:clamp(36px,10.5vw,52px);letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+#games{display:grid;gap:12px;padding:0 16px 32px}
+.gamecard{position:relative;display:grid;grid-template-columns:72px 1fr;gap:4px 16px;align-items:center;background:var(--card);border-radius:18px;padding:20px}
+.gamecard img{grid-row:1/span 2;width:72px;height:72px}
+.gamecard h2{font-size:22px;align-self:end}
+.gamecard h2 a{color:inherit;text-decoration:none}
+.gamecard h2 a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.gamecard h2 a:focus-visible{outline:0}
+.gamecard h2 a:focus-visible::after{outline:3px solid var(--link);outline-offset:2px}
+.gamecard p{color:var(--body);font-size:15px;align-self:start}
+.gamecard .now{grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink);font-weight:500}
+.rules{position:relative;grid-column:2;justify-self:start;color:var(--link);font-size:15px;font-weight:500;padding:10px 0;margin-bottom:-10px}
+
+/* Score a game */
+#game{height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;flex:none}
+header button{padding:0 12px}
+#mark{flex:none}
+.where{flex:1;position:relative}
+.where h1{font-size:20px;white-space:nowrap}
+/* the tap area covers the icon and title too */
+#back{color:var(--link);font-size:14px;font-weight:500;text-decoration:none}
+#back::after{content:"";position:absolute;inset:-4px 0 -4px -48px;border-radius:8px}
+#back:focus-visible{outline:0}
+#back:focus-visible::after{outline:3px solid var(--link)}
+@media(max-width:360px){header button{padding:0 8px;font-size:15px}.where h1{font-size:18px}}
+main{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 12px}
+.p{flex:1 0 64px;max-height:96px;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 0;border-radius:18px;background:var(--card)}
+.p.on{--card:light-dark(#1d1d1f,#f5f5f7);--raised:light-dark(#3b3b3f,#ffffff);--line:transparent;--ink:light-dark(#ffffff,#1d1d1f);--body:light-dark(#d6d6da,#424245);--muted:light-dark(#ababaf,#6e6e73);color:var(--ink)}
+.pick{flex:1;align-self:stretch;display:flex;align-items:center;gap:10px;background:none;border-radius:18px;padding:0 0 0 10px;text-align:start;font-weight:400}
+.pick:focus-visible{outline-offset:-3px}
+.num{flex:none;width:38px;height:48px;border-radius:8px;background:var(--raised);display:grid;place-items:center;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.who{flex:1}
+.who b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-size:13px;line-height:1.25;color:var(--body)}
+.who .deals::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:5px}
+.tot{flex:none;text-align:end}
+.tot b{display:block;font-size:22px;line-height:1.1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tot span{font-size:13px;color:var(--muted)}
+.made{flex:none;width:62px;min-height:48px;padding:0 4px;font-size:13px;line-height:1.2;background:var(--raised);border:1px solid var(--line)}
+.buy{width:46px}
+.buy b{display:block;font-size:15px;font-weight:600}
+.made[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+footer{flex:none;padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+#pad{display:grid;gap:8px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.row>.fit{flex:none}
+#turn{align-self:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input{background:var(--card);padding:0 12px;width:100%}
+input::placeholder{color:var(--muted);opacity:1}
+#pts{flex:0 0 92px;font-size:22px;font-weight:600;text-align:center}
+.cards button{min-height:56px;padding:0 2px;line-height:1.2;font-size:13px;font-weight:400}
+.cards b{display:block;font-size:19px;font-weight:600}
+#win h2{font-size:30px;margin-bottom:6px}
+#win p{color:var(--body);font-size:15px;margin-bottom:12px}
+#win button{width:100%}
+
+/* Sheets */
+dialog{border:0;padding:20px 16px max(16px,env(safe-area-inset-bottom));width:100%;max-width:640px;max-height:88%;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--canvas);color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#0009}
+dialog>button{width:100%}
+.top{display:flex;align-items:center;margin-bottom:14px}
+.top h2{flex:1;font-size:24px}
+.pl,.rd{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.pl{position:relative}
+.pl.drag{z-index:1;background:var(--canvas);outline:2px solid var(--ink);border-radius:8px}
+.pl input{flex:1}
+.pl button{flex:none;padding:0 8px;font-size:15px}
+.pl .grip{width:44px;padding:0;color:var(--muted);touch-action:none;cursor:grab;display:grid;place-items:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pl .x{min-width:44px}
+.pl [data-deal]{width:68px}
+.pl [aria-pressed=true]{background:var(--ink);color:var(--canvas)}
+.rd{border-top:1px solid var(--line);padding-top:8px;align-items:start}
+.rd>div{flex:1;font-size:14px;color:var(--body)}
+.rd b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:12px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

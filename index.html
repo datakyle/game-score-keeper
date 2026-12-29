@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keep Score</title>
+<meta name="description" content="A phone score keeper for Phase 10 and Shanghai Rummy. Tap the cards left in your hand and it does the math.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Pick a game -->
+<div id="home" class="screen" hidden>
+  <div class="intro">
+    <img src="icon.svg" alt="" width="56" height="56">
+    <h1>What are we playing?</h1>
+  </div>
+  <div id="games"></div>
+</div>
+
+<!-- Score a game -->
+<div id="game" class="screen" hidden>
+  <header>
+    <img id="mark" alt="" width="40" height="40">
+    <div class="where"><h1 id="title"></h1><a id="back" href="#">Switch game</a></div>
+    <button id="openPlayers">Players</button><button id="openRounds">Rounds</button>
+  </header>
+  <main id="list"></main>
+  <footer>
+    <div id="pad">
+      <div class="row"><span id="turn"></span><button id="clear" class="fit">Clear</button><input id="pts" inputmode="numeric" maxlength="4" placeholder="0" autocomplete="off" aria-label="Points this round"></div>
+      <div class="row cards" id="cards"></div>
+      <div class="row"><button id="out">Went out (0)</button><button id="next">Next player</button></div>
+      <div class="row"><button id="cancel" class="fit">Cancel</button><button id="save" class="go"></button></div>
+    </div>
+    <div id="win" hidden><h2 id="winner"></h2><p id="standing"></p><button id="again" class="go">New game, same players</button></div>
+  </footer>
+</div>
+
+<dialog id="players" aria-label="Players">
+  <div class="top"><h2>Players</h2><button data-close>Done</button></div>
+  <div id="names"></div>
+  <button id="add">Add player</button>
+  <p class="note">2 to 8 players. Drag the handles to match your seating order. Tap Deal to pick who deals this round, then it passes down the list. Someone who joins late starts at the beginning with 0 points.</p>
+  <button id="reset">Start a new game</button>
+</dialog>
+<dialog id="rounds" aria-label="Rounds">
+  <div class="top"><h2>Rounds</h2><button data-close>Done</button></div>
+  <div id="log"></div>
+</dialog>
+
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
